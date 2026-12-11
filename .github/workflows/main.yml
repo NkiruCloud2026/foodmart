@@ -1,0 +1,61 @@
+name: Build and Push Foodmart to ECR
+
+# 2. Trigger
+on:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+
+    # 3. Permissions
+permissions:
+  contents: read
+
+# 4. Environment variables
+env:
+  AWS_REGION: us-east-2
+  ECR_REPOSITORY: foodmart
+
+# 5. Jobs
+jobs:
+  build-and-push:
+
+    # 6. Runner
+    runs-on: ubuntu-latest
+
+    # 7. Steps
+    steps:
+
+    # 8. Checkout source code
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 9. Configure AWS credentials
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{  }}
+        aws-secret-access-key: ${{  }}
+        aws-region: ${{ }}
+
+    # 10. Login to ECR
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    # 11. Build Docker image
+    - name: Build Docker Image
+      run: |
+        docker build -t foodmart:latest .
+
+    # 12. Tag Docker image
+    - name: Tag Docker Image
+      run: |
+        docker tag foodmart:latest \
+          ${{ 865369794501.dkr.ecr.us-east-2.amazonaws.com/foodmart }}/foodmart:latest
+
+    # 13. Push Docker image
+    - name: Push Image to ECR
+      run: |
+        docker push \
+          ${{ 865369794501.dkr.ecr.us-east-2.amazonaws.com/foodmart }}/foodmart:latest
