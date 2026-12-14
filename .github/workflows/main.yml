@@ -30,7 +30,7 @@ jobs:
 
     - name: Tag Docker Image
       run: |
-        docker tag foodmart: latest 865369794501.dkr.ecr.us-east-2.amazonaws.com/foodmart:latest
+        docker tag foodmart:latest 865369794501.dkr.ecr.us-east-2.amazonaws.com/foodmart:latest
         
     - name: Push Image to ECR
       run: |
